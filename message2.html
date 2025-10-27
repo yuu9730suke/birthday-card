@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <!-- Tailwind CSSを読み込みます --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- 日本語のフォントをGoogle Fontsから読み込みます --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Serif JP', serif;
+            scroll-behavior: smooth;
+        }
+
+        /* --- 背景アニメーション用の設定 --- */
+        #background-canvas {
+            position: fixed; /* 画面に固定 */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10; /* コンテンツの背面に移動 */
+        }
+        /* ---------------------------------- */
+
+
+        /* アニメーション用の基本スタイル */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(50px) rotateX(10deg); /* 下から少し回転しながら登場 */
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            transform-origin: center bottom; /* 下部を中心に回転 */
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0) rotateX(0deg);
+        }
+
+        /* 個別のタイトルアニメーション */
+        .intro-text {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .intro-text.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* カードのスタイル */
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05), 0 0 15px rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1), 0 0 25px rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-pink-100 to-rose-200 text-gray-800 antialiased">
+
+    <!-- ▼▼▼ 背景アニメーション用のキャンバス ▼▼▼ -->
+    <canvas id="background-canvas"></canvas>
+    <!-- ▲▲▲ 背景アニメーション用のキャンバス ▲▲▲ -->
+
+    <!-- メインのコンテナ --><div class="container mx-auto p-6 max-w-3xl relative z-10">
+
+        <!-- 1. メインの挨拶セクション (アニメーション強化) --><header class="min-h-screen flex flex-col justify-center items-center text-center py-12">
+            <div>
+                <h1 class="text-4xl md:text-6xl font-bold text-pink-700 mb-4 intro-text" style="transition-delay: 0.2s;">
+                    Happy Birthday,
+                </h1>
+                <h2 class="text-5xl md:text-7xl font-bold text-pink-800 mb-8 intro-text" style="transition-delay: 0.5s;">
+                    爽
+                </h2>
+                <p class="text-lg md:text-xl text-gray-700 intro-text" style="transition-delay: 0.8s;">
+                    きみへの感謝と愛を込めて
+                </p>
+            </div>
+            <div class="absolute bottom-10 text-pink-700 animate-bounce">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+            </div>
+        </header>
+
+        <!-- 2. メッセージカード セクション (アニメーション適用) --><section class="my-20 fade-in-section">
+            <div class="card p-8 md:p-12">
+                <h3 class="text-2xl font-bold text-pink-800 mb-6">Message for you</h3>
+                <div class="text-lg leading-relaxed space-y-4 text-gray-700">
+                    <p>
+                        爽、27歳の誕生日おめでとう！
+                    </p>
+                    <p>
+                        <!-- ここにメインのメッセージを入力します -->
+                        なんと26歳の年は子供を授かることができたね！
+                        毎日子供のために身体的にも精神的にも辛いことがあるだろうに、
+                        いつも頑張ってくれて、本当にありがとう。<br>
+                        
+                        爽がいつも一緒にいてくれるから、毎日がとても楽しいです。
+                        これからは2人の時間は減るかもしれないけど、
+                        家族全員で楽しい時間を目一杯過ごそうね！
+                    </p>
+                    <p>
+                        楽しみなことがたくさんあって、おかげさまで最高の気分！！
+                        これからも、一緒にたくさんの思い出を作っていこうね。<br>
+                        世界で一番愛しています。
+                    </p>
+                    <p class="text-right mt-8 font-bold text-xl">
+                        勇介 より
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 思い出ギャラリー セクション (アニメーション適用 + 写真の遅延表示) --><section class="my-20 fade-in-section">
+            <h3 class="text-3xl font-bold text-pink-800 text-center mb-10">Our Memories</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- 写真 1 -->
+                <!-- ★★★ (写真1) GitHub + jsDelivr のURL (例: https://cdn.jsdelivr.net/gh/ユーザー名/リポ名@main/写真1.jpg) を下の src="" に貼り付けてください ★★★ -->
+                <div class="card overflow-hidden fade-in-section" style="transition-delay: 0.1s;">
+                    <img src="https://cdn.jsdelivr.net/gh/yuu9730suke/birthday-card@main/IMG_7023.jpg" 
+                         alt="思い出の写真 1" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-4 bg-white">
+                        <p class="text-gray-600">つなん雪まつり_スカイランタン</p>
+                    </div>
+                </div>
+
+                <!-- 写真 2 -->
+                <!-- ★★★ (写真2) HEICファイルはブラウザで表示されません。.JPG か .PNG に変換してアップロードし、そのURLを src="" に貼り付けてください ★★★ -->
+                <div class="card overflow-hidden fade-in-section" style="transition-delay: 0.3s;">
+                    <img src="https://cdn.jsdelivr.net/gh/yuu9730suke/birthday-card@main/IMG_7770.jpg" 
+                         alt="思い出の写真 2" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-4 bg-white">
+                        <p class="text-gray-600">弾丸京都・大阪旅行（清水寺）</p>
+                    </div>
+                </div>
+
+                <!-- 写真 3 -->
+                <!-- ★★★ (写真3) GitHub + jsDelivr のURL (例: https://cdn.jsdelivr.net/gh/ユーザー名/リポ名@main/写真3.jpg) を下の src="" に貼り付けてください ★★★ -->
+                <div class="card overflow-hidden fade-in-section" style="transition-delay: 0.5s;">
+                    <img src="https://cdn.jsdelivr.net/gh/yuu9730suke/birthday-card@main/IMG_7734.jpg" 
+                         alt="思い出の写真 3" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-4 bg-white">
+                        <p class="text-gray-600">結婚記念日</p>
+                    </div>
+                </div>
+                
+                <!-- 写真 4 -->
+                <!-- ★★★ (写真4) GitHub + jsDelivr のURL (例: https://cdn.jsdelivr.net/gh/ユーザー名/リポ名@main/写真4.jpg) を下の src="" に貼り付けてください ★★★ -->
+                <div class="card overflow-hidden fade-in-section" style="transition-delay: 0.7s;">
+                    <img src="https://cdn.jsdelivr.net/gh/yuu9730suke/birthday-card@main/IMG_8009.jpg" 
+                         alt="思い出の写真 4" 
+                         class="w-full h-64 object-cover">
+                    <div class="p-4 bg-white">
+                        <p class="text-gray-600">子供を授かりました！！</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. フッター (アニメーション適用) --><footer class="text-center py-16 text-pink-700 fade-in-section">
+            <p class="text-lg">これからもずっとよろしくね。</p>
+            <p class="mt-4 text-sm">&copy; 2025 勇介</p>
+        </footer>
+
+    </div>
+
+    <!-- アニメーション用のJavaScript (変更なし) --><script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // --- ▼▼▼ メインタイトル部分のアニメーション ▼▼▼ ---
+            const introTexts = document.querySelectorAll(".intro-text");
+            // ページロード後、少し遅れて各要素を表示
+            introTexts.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add("show");
+                }, 100 + index * 300); // 0.1秒後から0.3秒間隔で表示
+            });
+            // --- ▲▲▲ メインタイトル部分のアニメーション ▲▲▲ ---
+
+
+            // --- ▼▼▼ スクロールアニメーションのロジック (クラス名を変更) ▼▼▼ ---
+            // 変更点: クラス名を 'animated' から 'fade-in-section' に変更
+            const fadeSections = document.querySelectorAll(".fade-in-section");
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1 // 要素が10%見えたらトリガー
+            });
+            fadeSections.forEach(el => {
+                observer.observe(el);
+            });
+            // --- ▲▲▲ スクロールアニメーションのロジック ▲▲▲ ---
+
+
+            // --- ▼▼▼ 背景アニメーションのロジック (変更なし) ▼▼▼ ---
+            const canvas = document.getElementById('background-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const particleCount = 150; 
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // 'AFter:' というラベルを削除
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(createParticle());
+            }
+
+            function createParticle() {
+                return {
+                    x: Math.random() * canvas.width,       
+                    y: Math.random() * canvas.height + canvas.height, 
+                    radius: Math.random() * 3 + 2,          
+                    speed: Math.random() * 1.0 + 0.3,       
+                    opacity: Math.random() * 0.3 + 0.5,   
+                    color: Math.random() > 0.4 ? 'rgba(255, 192, 203, 0.8)' : 'rgba(255, 105, 180, 0.7)' 
+                };
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, index) => {
+                    p.y -= p.speed;
+                    if (p.y < -p.radius) {
+                        particles[index] = createParticle();
+                        particles[index].y = canvas.height + p.radius; 
+                    }
+                    ctx.beginPath();
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.opacity;
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                ctx.globalAlpha = 1.0; 
+                requestAnimationFrame(animate); 
+            }
+            animate();
+            // --- ▲▲▲ 背景アニメーションのロジック ▲▲▲ ---
+        });
+    </script>
+
+</body>
+</html>
+
